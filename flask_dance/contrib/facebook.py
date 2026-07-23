@@ -80,7 +80,7 @@ def make_facebook_blueprint(
 
     @facebook_bp.before_app_request
     def set_applocal_session():
-        g.flask_dance_facebook = facebook_bp.session
+        pass
 
     return facebook_bp
 

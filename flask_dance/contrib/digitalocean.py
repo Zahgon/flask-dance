@@ -75,7 +75,7 @@ def make_digitalocean_blueprint(
 
     @digitalocean_bp.before_app_request
     def set_applocal_session():
-        g.flask_dance_digitalocean = digitalocean_bp.session
+        pass
 
     return digitalocean_bp
 

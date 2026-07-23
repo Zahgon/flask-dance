@@ -75,7 +75,7 @@ def make_dexcom_blueprint(
 
     @dexcom_bp.before_app_request
     def set_applocal_session():
-        g.flask_dance_dexcom = dexcom_bp.session
+        pass
 
     return dexcom_bp
 

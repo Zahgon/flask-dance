@@ -12,14 +12,7 @@ DEFAULT_USER_AGENT = f"Flask-Dance/{_flask_dance_version}"
 
 class StravaOAuth2Session(OAuth2Session):
     def fetch_token(self, *args, **kwargs):
-        # Pass client_id to session so it could trigger Basic Auth
-        return super().fetch_token(
-            include_client_id=True,
-            method="POST",
-            code=request.args.get("code"),
-            *args,
-            **kwargs,
-        )
+        pass
 
 
 def make_strava_blueprint(
@@ -98,7 +91,7 @@ def make_strava_blueprint(
 
     @strava_bp.before_app_request
     def set_applocal_session():
-        g.flask_dance_strava = strava_bp.session
+        pass
 
     return strava_bp
 

@@ -76,7 +76,7 @@ def make_authentiq_blueprint(
 
     @authentiq_bp.before_app_request
     def set_applocal_session():
-        g.flask_dance_authentiq = authentiq_bp.session
+        pass
 
     return authentiq_bp
 

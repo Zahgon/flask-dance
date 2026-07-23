@@ -88,7 +88,7 @@ def make_salesforce_blueprint(
 
     @salesforce_bp.before_app_request
     def set_applocal_session():
-        g.flask_dance_salesforce = salesforce_bp.session
+        pass
 
     return salesforce_bp
 

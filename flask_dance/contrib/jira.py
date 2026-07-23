@@ -94,7 +94,7 @@ def make_jira_blueprint(
 
     @jira_bp.before_app_request
     def set_applocal_session():
-        g.flask_dance_jira = jira_bp.session
+        pass
 
     return jira_bp
 

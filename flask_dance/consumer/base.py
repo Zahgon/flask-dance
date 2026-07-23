@@ -73,94 +73,37 @@ class BaseOAuthConsumerBlueprint(flask.Blueprint, metaclass=ABCMeta):
         self.from_config = {}
 
         def invalidate_token(d):
-            try:
-                del self.session.token
-            except KeyError:
-                pass
+            pass
 
         self.config = CallbackDict(on_update=invalidate_token)
         self.before_app_request(self.load_config)
 
     def load_config(self):
-        """
-        Used to dynamically load variables from the Flask application config
-        into the blueprint. To tell this blueprint to pull configuration from
-        the app, just set key-value pairs in the ``from_config`` dict. Keys
-        are the name of the local variable to set on the blueprint object,
-        and values are the variable name in the Flask application config.
-        For example:
-
-            blueprint.from_config["session.client_id"] = "GITHUB_OAUTH_CLIENT_ID"
-
-        """
-        for local_var, config_var in self.from_config.items():
-            value = flask.current_app.config.get(config_var)
-            if value:
-                if "." in local_var:
-                    # this is a dotpath -- needs special handling
-                    body, tail = local_var.rsplit(".", 1)
-                    obj = getattrd(self, body)
-                    setattr(obj, tail, value)
-                else:
-                    # just use a normal setattr call
-                    setattr(self, local_var, value)
+        pass
 
     @property
     def storage(self):
-        """
-        The :doc:`token storage <storages>` that this blueprint
-        uses.
-        """
-        return self._storage
+        pass
 
     @storage.setter
     def storage(self, value):
-        self._storage = value
+        pass
 
     @storage.deleter
     def storage(self):
-        del self._storage
+        pass
 
     @property
     def token(self):
-        """
-        This property functions as pass-through to the token storage.
-        If you read from this property, you will receive the current
-        value from the token storage. If you assign a value to this
-        property, it will get set in the token storage.
-        """
-        _token = self.storage.get(self)
-        if _token and _token.get("expires_in") and _token.get("expires_at"):
-            # Update the `expires_in` value, so that requests-oauthlib
-            # can handle automatic token refreshing. Assume that
-            # `expires_at` is a valid Unix timestamp.
-            expires_at = datetime.fromtimestamp(_token["expires_at"], timezone.utc)
-            expires_in = expires_at - datetime.now(timezone.utc)
-            _token["expires_in"] = expires_in.total_seconds()
-        return _token
+        pass
 
     @token.setter
     def token(self, value):
-        _token = value
-        if _token and _token.get("expires_in"):
-            # Set the `expires_at` value, overwriting any value
-            # that may already be there.
-            delta = timedelta(seconds=int(_token["expires_in"]))
-            expires_at = datetime.now(timezone.utc) + delta
-            _token["expires_at"] = expires_at.replace(tzinfo=timezone.utc).timestamp()
-        self.storage.set(self, _token)
-        try:
-            del self.session.token
-        except KeyError:
-            pass
+        pass
 
     @token.deleter
     def token(self):
-        self.storage.delete(self)
-        try:
-            del self.session.token
-        except KeyError:
-            pass
+        pass
 
     @abstractproperty
     def session(self):

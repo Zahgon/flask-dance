@@ -102,7 +102,7 @@ def make_dropbox_blueprint(
 
     @dropbox_bp.before_app_request
     def set_applocal_session():
-        g.flask_dance_dropbox = dropbox_bp.session
+        pass
 
     return dropbox_bp
 

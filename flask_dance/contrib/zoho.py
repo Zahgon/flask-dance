@@ -95,7 +95,7 @@ def make_zoho_blueprint(
 
     @zoho_bp.before_app_request
     def set_applocal_session():
-        g.flask_dance_zoho = zoho_bp.session
+        pass
 
     return zoho_bp
 
@@ -104,36 +104,16 @@ zoho = LocalProxy(lambda: g.flask_dance_zoho)
 
 
 class ZohoWebClient(WebApplicationClient):
-    """
-    Remove the requirement that token_types adhere to OAuth Standard
-    """
 
     @property
     def token_types(self):
-        return {
-            "Bearer": self._add_bearer_token,
-            "MAC": self._add_mac_token,
-            ZOHO_TOKEN_HEADER: self._add_zoho_token,
-        }
+        pass
 
     def _add_zoho_token(
         self, uri, http_method="GET", body=None, headers=None, token_placement=None
     ):
-        """Add a zoho token to the request uri, body or authorization header. follows bearer pattern"""
-        headers = self.prepare_zoho_headers(self.access_token, headers)
-        return uri, headers, body
+        pass
 
     @staticmethod
     def prepare_zoho_headers(token, headers=None):
-        """Add a `Zoho Token`_ to the request URI.
-        Recommended method of passing bearer tokens.
-
-        Authorization: Zoho-oauthtoken h480djs93hd8
-
-        .. _`Zoho-oauthtoken Token`: custom zoho token
-        """
-        headers = headers or {}
-        headers["Authorization"] = "{token_header} {token}".format(
-            token_header=ZOHO_TOKEN_HEADER, token=token
-        )
-        return headers
+        pass

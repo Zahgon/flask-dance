@@ -73,7 +73,7 @@ def make_osm_blueprint(
 
     @osm_bp.before_app_request
     def set_applocal_session():
-        g.flask_dance_osm = osm_bp.session
+        pass
 
     return osm_bp
 

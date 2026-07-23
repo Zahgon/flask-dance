@@ -1,4 +1,3 @@
-"""Blueprint for connecting to Twitch API."""
 
 from flask import g
 from werkzeug.local import LocalProxy
@@ -10,9 +9,6 @@ __maintainer__ = "Kerry Hatcher <kerry.hatcher@protonmail.com>"
 
 
 class ClientIdHeaderOAuth2Session(OAuth2Session):
-    """
-    https://blog.twitch.tv/en/2016/05/05/client-id-required-for-kraken-api-calls-afbb8e95f843/
-    """
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
@@ -89,8 +85,6 @@ def make_twitch_blueprint(
     twitch_bp.from_config["client_id"] = "TWITCH_OAUTH_CLIENT_ID"
     twitch_bp.from_config["client_secret"] = "TWITCH_OAUTH_CLIENT_SECRET"
 
-    # TODO: The key won't auto renew. See https://github.com/singingwolfboy/flask-dance/issues/35
-    # I think this will work but needs a test.
     twitch_bp.auto_refresh_url = twitch_bp.token_url
     twitch_bp.auto_refresh_kwargs = {
         "client_id": twitch_bp.client_id,
@@ -99,7 +93,7 @@ def make_twitch_blueprint(
 
     @twitch_bp.before_app_request
     def set_applocal_session():
-        g.flask_dance_twitch = twitch_bp.session
+        pass
 
     return twitch_bp
 

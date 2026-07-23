@@ -85,7 +85,7 @@ def make_heroku_blueprint(
 
     @heroku_bp.before_app_request
     def set_applocal_session():
-        g.flask_dance_heroku = heroku_bp.session
+        pass
 
     return heroku_bp
 

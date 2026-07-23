@@ -76,7 +76,7 @@ def make_nylas_blueprint(
 
     @nylas_bp.before_app_request
     def set_applocal_session():
-        g.flask_dance_nylas = nylas_bp.session
+        pass
 
     return nylas_bp
 

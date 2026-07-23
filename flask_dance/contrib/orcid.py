@@ -89,7 +89,7 @@ def make_orcid_blueprint(
 
     @orcid_bp.before_app_request
     def set_applocal_session():
-        g.flask_dance_orcid = orcid_bp.session
+        pass
 
     return orcid_bp
 

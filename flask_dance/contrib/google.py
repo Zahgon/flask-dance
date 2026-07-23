@@ -113,7 +113,7 @@ def make_google_blueprint(
 
     @google_bp.before_app_request
     def set_applocal_session():
-        g.flask_dance_google = google_bp.session
+        pass
 
     return google_bp
 

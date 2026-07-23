@@ -73,7 +73,7 @@ def make_spotify_blueprint(
 
     @spotify_bp.before_app_request
     def set_applocal_session():
-        g.flask_dance_spotify = spotify_bp.session
+        pass
 
     return spotify_bp
 

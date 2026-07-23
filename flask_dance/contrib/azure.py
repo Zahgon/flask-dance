@@ -114,7 +114,7 @@ def make_azure_blueprint(
 
     @azure_bp.before_app_request
     def set_applocal_session():
-        g.flask_dance_azure = azure_bp.session
+        pass
 
     return azure_bp
 

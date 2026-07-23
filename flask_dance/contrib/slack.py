@@ -9,7 +9,7 @@ __maintainer__ = "David Baumgold <david@davidbaumgold.com>"
 
 class SlackBlueprint(OAuth2ConsumerBlueprint):
     def session_created(self, session):
-        return slack_compliance_fix(session)
+        pass
 
 
 def make_slack_blueprint(
@@ -87,7 +87,7 @@ def make_slack_blueprint(
 
     @slack_bp.before_app_request
     def set_applocal_session():
-        g.flask_dance_slack = slack_bp.session
+        pass
 
     return slack_bp
 

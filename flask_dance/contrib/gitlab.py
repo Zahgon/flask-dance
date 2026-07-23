@@ -97,7 +97,7 @@ def make_gitlab_blueprint(
 
     @gitlab_bp.before_app_request
     def set_applocal_session():
-        g.flask_dance_gitlab = gitlab_bp.session
+        pass
 
     return gitlab_bp
 

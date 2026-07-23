@@ -14,12 +14,10 @@ class RedditOAuth2Session(OAuth2Session):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
 
-        # The Reddit API requires a non-generic user agent
         self.headers["User-Agent"] = self.blueprint.user_agent or DEFAULT_USER_AGENT
 
     def fetch_token(self, *args, **kwargs):
-        # Pass client_id to session so it could trigger Basic Auth
-        return super().fetch_token(client_id=self.blueprint.client_id, *args, **kwargs)
+        pass
 
 
 def make_reddit_blueprint(
@@ -105,7 +103,7 @@ def make_reddit_blueprint(
 
     @reddit_bp.before_app_request
     def set_applocal_session():
-        g.flask_dance_reddit = reddit_bp.session
+        pass
 
     return reddit_bp
 

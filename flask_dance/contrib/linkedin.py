@@ -74,7 +74,7 @@ def make_linkedin_blueprint(
 
     @linkedin_bp.before_app_request
     def set_applocal_session():
-        g.flask_dance_linkedin = linkedin_bp.session
+        pass
 
     return linkedin_bp
 

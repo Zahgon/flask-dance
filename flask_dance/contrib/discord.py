@@ -82,7 +82,7 @@ def make_discord_blueprint(
 
     @discord_bp.before_app_request
     def set_applocal_session():
-        g.flask_dance_discord = discord_bp.session
+        pass
 
     return discord_bp
 

@@ -74,7 +74,7 @@ def make_fitbit_blueprint(
 
     @fitbit_bp.before_app_request
     def set_applocal_session():
-        g.flask_dance_fitbit = fitbit_bp.session
+        pass
 
     return fitbit_bp
 

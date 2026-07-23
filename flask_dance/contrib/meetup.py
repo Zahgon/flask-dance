@@ -75,7 +75,7 @@ def make_meetup_blueprint(
 
     @meetup_bp.before_app_request
     def set_applocal_session():
-        g.flask_dance_meetup = meetup_bp.session
+        pass
 
     return meetup_bp
 

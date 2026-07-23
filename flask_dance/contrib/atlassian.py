@@ -78,7 +78,7 @@ def make_atlassian_blueprint(
 
     @atlassian_bp.before_app_request
     def set_applocal_session():
-        g.flask_dance_atlassian = atlassian_bp.session
+        pass
 
     return atlassian_bp
 

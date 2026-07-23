@@ -73,7 +73,7 @@ def make_github_blueprint(
 
     @github_bp.before_app_request
     def set_applocal_session():
-        g.flask_dance_github = github_bp.session
+        pass
 
     return github_bp
 

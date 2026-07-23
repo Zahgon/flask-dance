@@ -4,10 +4,6 @@ from flask_dance.consumer.storage import BaseStorage
 
 
 class SessionStorage(BaseStorage):
-    """
-    The default storage backend. Stores and retrieves OAuth tokens using
-    the :ref:`Flask session <flask:sessions>`.
-    """
 
     def __init__(self, key="{bp.name}_oauth_token"):
         """
@@ -25,9 +21,7 @@ class SessionStorage(BaseStorage):
         return flask.session.get(key)
 
     def set(self, blueprint, token):
-        key = self.key.format(bp=blueprint)
-        flask.session[key] = token
+        pass
 
     def delete(self, blueprint):
-        key = self.key.format(bp=blueprint)
-        del flask.session[key]
+        pass
